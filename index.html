@@ -1,128 +1,767 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HUNANIMA - Machines Agricoles Simples</title>
+  <meta charset="UTF-8" />
+  <title>STILLBROOK STUDIO LLC – Game Developer Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="STILLBROOK STUDIO LLC – Game developer studio. Creating immersive game worlds and interactive experiences." />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #1f6fb2;
+      --accent-soft: #e0f2fe;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #fefefe;
-      color: #333;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
     }
-    header {
-      background-color: #2e7d32; /* Vert foncé */
-      color: #fdd835; /* Jaune vif */
-      padding: 20px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2.5em;
-    }
-    header p {
-      margin: 5px 0 0;
-      font-size: 1.2em;
-    }
-    nav {
-      background-color: #fdd835;
-      padding: 10px;
-      text-align: center;
-    }
-    nav a {
-      margin: 0 15px;
+
+    a {
+      color: var(--accent);
       text-decoration: none;
-      font-weight: bold;
-      color: #2e7d32;
     }
-    .hero {
-      background: url('https://i.pinimg.com/550x/a9/df/51/a9df5172829f8c05f5b92f97553d41ae.jpg') no-repeat center center/cover;
-      height: 350px;
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2.5rem;
+    }
+
+    /* Top header bar like D&B */
+
+    .site-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.5rem;
+    }
+
+    .site-header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumbs {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumbs span {
+      color: #9ca3af;
+    }
+
+    .company-name {
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(31, 111, 178, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: #165585;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .info-chip {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-muted);
+    }
+
+    /* Tabs bar */
+
+    .tabs-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .tabs-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem 0;
+    }
+
+    .tab-link {
+      position: relative;
+      padding: 0.7rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-link.active {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .tab-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 999px;
+      background-color: var(--accent);
+    }
+
+    /* Main card */
+
+    .card {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      padding: 1.8rem 1.8rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 0.6rem 0 1.2rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.7rem;
+    }
+
+    dd {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .lock-icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.7rem;
+      line-height: 13px;
+      margin-left: 0.3rem;
+      color: var(--text-muted);
+    }
+
+    .overview-highlight {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .side-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .side-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .side-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      text-shadow: 2px 2px 4px #000;
-      font-size: 2em;
+      font-size: 0.9rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      background-color: #f9fafb;
     }
-    section {
-      padding: 50px 20px;
-      text-align: center;
+
+    .side-label {
+      font-weight: 500;
+      font-size: 0.87rem;
     }
-    section h2 {
-      color: #2e7d32;
-      margin-bottom: 20px;
+
+    .side-text {
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
-    .gallery {
+
+    /* Games tab */
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .game-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      background-color: #f9fafb;
+      font-size: 0.84rem;
+    }
+
+    .game-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Studio tab */
+
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .studio-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .gallery-main {
+      grid-column: span 2;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .gallery-thumb {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .studio-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .studio-tags {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
     }
-    .gallery img {
-      width: 280px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+    .studio-tag {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: #075985;
     }
+
+    /* Contact tab */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      font-size: 0.88rem;
+      outline: none;
+      background-color: #f9fafb;
+      margin-bottom: 0.8rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(31, 111, 178, 0.25);
+      background-color: #ffffff;
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Footer */
+
     footer {
-      background-color: #2e7d32;
-      color: #fff;
+      padding: 1.2rem 1.5rem 2.3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       text-align: center;
-      padding: 20px;
     }
-    footer p {
-      margin: 5px 0;
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .overview-grid,
+      .studio-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tabs-inner {
+        overflow-x: auto;
+      }
+
+      .games-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .studio-gallery {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gallery-main img {
+        height: 210px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>HUNANIMA</h1>
-    <p>Machines Agricoles Simples et Fiables</p>
+  <!-- Top header with breadcrumbs + name -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div>
+        <div class="breadcrumbs">
+          HOME <span>/</span> BUSINESS DIRECTORY
+        </div>
+        <div class="company-name">STILLBROOK STUDIO LLC</div>
+        <div class="info-chip" style="margin-top:0.3rem;">Games Developer Studio</div>
+      </div>
+
+      <div class="header-right">
+        <a class="btn btn-outline" href="mailto:admin@stillbrookstudio.shop">Email Studio</a>
+        <a class="btn btn-primary" href="tel:+16402568211">(640) 256-8211</a>
+      </div>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">À propos</a>
-    <a href="#gallery">Galerie</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="hero">
-    <p>Votre partenaire pour des machines agricoles durables</p>
+  <!-- Tabs bar -->
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <div class="tab-link active" data-tab="overview">Overview</div>
+      <div class="tab-link" data-tab="games">Games & Focus</div>
+      <div class="tab-link" data-tab="studio">Studio</div>
+      <div class="tab-link" data-tab="contact">Contact</div>
+    </div>
   </div>
 
-  <section id="about">
-    <h2>À propos de nous</h2>
-    <p>
-      Chez <strong>HUNANIMA</strong>, nous nous spécialisons dans la fabrication et la distribution de 
-      <strong>machines agricoles simples</strong> pour faciliter le travail des agriculteurs. 
-      Nos solutions combinent <em>durabilité, efficacité et innovation</em> afin de répondre aux besoins de toutes les exploitations.
-    </p>
-  </section>
+  <main class="container">
 
-  <section id="gallery">
-    <h2>Nos Machines</h2>
-    <div class="gallery">
-      <img src="http://ogden_images.s3.amazonaws.com/www.motherearthnews.com/images/2014/11/22234423/Boaz-Mini-Combine-jpg.jpg" alt="Mini moissonneuse">
-      <img src="https://krs-agro.ru/products/zagotovka_kormov/elho/19/7.jpg" alt="Machine agricole">
-      <img src="https://img.mod-network.net/files/images/6218ac69d37fb/SimpleFarmSilov1000_6222.jpg" alt="Équipement agricole simple">
-    </div>
-  </section>
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="card">
+      <h2 class="card-title">Overview</h2>
+      <div class="divider"></div>
 
-  <section id="contact">
-    <h2>Contactez-nous</h2>
-    <p><strong>Email :</strong> admin@tyusex.shop</p>
-    <p><strong>Téléphone :</strong> +33 7 38 50 26 36</p>
-    <p><strong>Adresse :</strong> Avenue Baratier, Montmorency, 95160, France</p>
-  </section>
+      <div class="overview-grid">
+        <div>
+          <p class="overview-highlight">
+            STILLBROOK STUDIO LLC is a games developer studio focused on building stylish,
+            character-driven game experiences across PC, console and mobile.
+          </p>
+
+          <dl>
+            <dt>Company Description <span class="lock-icon">i</span></dt>
+            <dd>
+              Independent game studio combining strong visual design with tight gameplay loops.
+              We prototype fast, iterate often, and ship games that feel polished and responsive.
+            </dd>
+
+            <dt>Industry</dt>
+            <dd>Game Development • Interactive Entertainment</dd>
+
+            <dt>Core Expertise</dt>
+            <dd>
+              Real-time game engines (Unity &amp; Unreal), level design, gameplay systems, UI/UX for games,
+              live-ops ready architectures.
+            </dd>
+
+            <dt>Popular Search</dt>
+            <dd>STILLBROOK STUDIO LLC game developer, STILLBROOK games, indie game studio.</dd>
+          </dl>
+        </div>
+
+        <aside>
+          <ul class="side-list">
+            <li class="side-item">
+              <div class="side-icon">📍</div>
+              <div>
+                <div class="side-label">Studio Location</div>
+                <div class="side-text">
+                  <!-- Update with your real address if you like -->
+                  Game development studio • (add city / state here)
+                </div>
+              </div>
+            </li>
+
+            <li class="side-item">
+              <div class="side-icon">☎️</div>
+              <div>
+                <div class="side-label">Phone</div>
+                <div class="side-text"><a href="tel:+16402568211">(640) 256-8211</a></div>
+              </div>
+            </li>
+
+            <li class="side-item">
+              <div class="side-icon">✉️</div>
+              <div>
+                <div class="side-label">Email</div>
+                <div class="side-text"><a href="mailto:admin@stillbrookstudio.shop">admin@stillbrookstudio.shop</a></div>
+              </div>
+            </li>
+
+            <li class="side-item">
+              <div class="side-icon">🎮</div>
+              <div>
+                <div class="side-label">Studio Type</div>
+                <div class="side-text">Independent games developer studio working on original IP and collaborations.</div>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GAMES TAB -->
+    <section id="tab-games" class="card" style="display:none;">
+      <h2 class="card-title">Games & Focus</h2>
+      <div class="divider"></div>
+
+      <p class="overview-highlight">
+        STILLBROOK STUDIO LLC crafts gameplay-first experiences with bold art direction.
+        We design around tight feedback loops, expressive player controls and clear visual language.
+      </p>
+
+      <div class="games-grid">
+        <div class="game-card">
+          <div class="game-title">Action-Adventure / Story</div>
+          <p>
+            Narrative-driven titles with strong characters, environmental storytelling
+            and cinematic moments built in-engine.
+          </p>
+        </div>
+        <div class="game-card">
+          <div class="game-title">Systems & Progression</div>
+          <p>
+            Progression trees, perks, inventories and meta-systems that keep players hooked without
+            overwhelming them.
+          </p>
+        </div>
+        <div class="game-card">
+          <div class="game-title">Multiplatform Thinking</div>
+          <p>
+            Input schemes and UI that work across controller, keyboard/mouse and mobile touch layouts.
+          </p>
+        </div>
+        <div class="game-card">
+          <div class="game-title">Prototyping & Game Feel</div>
+          <p>
+            Rapid prototypes to explore mechanics early, polish on timing, camera, VFX and sound for great game feel.
+          </p>
+        </div>
+        <div class="game-card">
+          <div class="game-title">Live-Ops Ready</div>
+          <p>
+            Content structures and pipelines prepared for events, seasons and ongoing balance updates.
+          </p>
+        </div>
+        <div class="game-card">
+          <div class="game-title">Art Direction</div>
+          <p>
+            Moodboards, key art, lighting and color scripting to give every project a clear visual identity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO TAB -->
+    <section id="tab-studio" class="card" style="display:none;">
+      <h2 class="card-title">Studio</h2>
+      <div class="divider"></div>
+
+      <div class="studio-layout">
+        <div class="studio-gallery">
+          <div class="gallery-main">
+            <img src="https://i.pinimg.com/originals/3d/f3/84/3df384f531bf923d37b3b5602aad4611.jpg"
+                 alt="Game studio workspace" />
+          </div>
+          <div class="gallery-thumb">
+            <img src="https://images.squarespace-cdn.com/content/v1/5da9f11a7b91ee3fb6f706bf/1622283047429-OFRGUGDO6AVJ8MEJDHSN/PostPhysical_GameDevelopment_Office_1.jpg"
+                 alt="Developers working in a game studio" />
+          </div>
+          <div class="gallery-thumb">
+            <img src="https://media.axe.rs/2015/10/slike_vesti_ostalo_2015_Oktobar_26_Nordeus_Hackathon_Slike_Nordeus_Hackathon_1.jpg"
+                 alt="Hackathon in a game company" />
+          </div>
+          <div class="gallery-thumb">
+            <img src="https://invogames.s3.us-east-2.amazonaws.com/uk_game_studios_hiring_map_list_tips_9bb9caadb2.webp"
+                 alt="Game studios map" />
+          </div>
+          <div class="gallery-thumb">
+            <img src="https://guruhitech.com/wp-content/uploads/2025/03/How-to-Choose-the-Right-Unity-Game-Development-Studio-for-Your-Project.webp"
+                 alt="Unity game development concept" />
+          </div>
+        </div>
+
+        <div>
+          <p class="studio-text">
+            STILLBROOK STUDIO LLC is built like a modern game studio: flexible collaboration, fast iteration
+            and clear responsibilities. We use industry-standard tools for version control, task tracking and
+            build automation so that creative teams can focus on the game itself.
+          </p>
+          <p class="studio-text">
+            Whether it’s a full production or focused support on systems, level design or UI, we plug into your
+            pipeline and keep communication transparent.
+          </p>
+
+          <div class="studio-tags">
+            <span class="studio-tag">Unity &amp; Unreal Engine</span>
+            <span class="studio-tag">Level &amp; world building</span>
+            <span class="studio-tag">Combat &amp; movement systems</span>
+            <span class="studio-tag">UI / UX for games</span>
+            <span class="studio-tag">Multiplayer-ready design</span>
+            <span class="studio-tag">Indie &amp; co-dev friendly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT TAB -->
+    <section id="tab-contact" class="card" style="display:none;">
+      <h2 class="card-title">Contact STILLBROOK STUDIO LLC</h2>
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+        <div>
+          <form class="contact-form" action="mailto:admin@stillbrookstudio.shop" method="post" enctype="text/plain">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="Optional" />
+
+            <label for="message">Project / Inquiry</label>
+            <textarea id="message" name="message"
+                      placeholder="Tell us about your game, platforms, engine, timeline and what you need help with."></textarea>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:0.4rem;">Send message</button>
+            <p class="contact-hint">
+              This form uses <strong>mailto:</strong> so it opens your email app with details filled in.
+            </p>
+          </form>
+        </div>
+
+        <aside>
+          <ul class="side-list">
+            <li class="side-item">
+              <div class="side-icon">✉️</div>
+              <div>
+                <div class="side-label">Email</div>
+                <div class="side-text"><a href="mailto:admin@stillbrookstudio.shop">admin@stillbrookstudio.shop</a></div>
+              </div>
+            </li>
+            <li class="side-item">
+              <div class="side-icon">☎️</div>
+              <div>
+                <div class="side-label">Phone</div>
+                <div class="side-text"><a href="tel:+16402568211">(640) 256-8211</a></div>
+              </div>
+            </li>
+            <li class="side-item">
+              <div class="side-icon">🎯</div>
+              <div>
+                <div class="side-label">Ideal projects</div>
+                <div class="side-text">Game prototypes, vertical slices, feature-complete polish phases and co-dev support.</div>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    <p>&copy; 2025 HUNANIMA - Tous droits réservés.</p>
+    © <span id="year"></span> STILLBROOK STUDIO LLC • Games Developer Studio
   </footer>
 
+  <script>
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple tab switching
+    const tabLinks = document.querySelectorAll(".tab-link");
+    const tabSections = {
+      overview: document.getElementById("tab-overview"),
+      games: document.getElementById("tab-games"),
+      studio: document.getElementById("tab-studio"),
+      contact: document.getElementById("tab-contact")
+    };
+
+    tabLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const name = link.dataset.tab;
+
+        // active class on tab
+        tabLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+
+        // show correct section
+        Object.keys(tabSections).forEach(key => {
+          tabSections[key].style.display = key === name ? "block" : "none";
+        });
+      });
+    });
+  </script>
 </body>
 </html>
